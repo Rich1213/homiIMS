@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}庫存現況｜毛與家庫存管理系統{% endblock %}
+
+{% block content %}
+<section>
+  <h3 class="section-title">庫存快照骨架</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>商品名稱</th>
+          <th>寄倉 / 位置</th>
+          <th>現貨</th>
+          <th>在途</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in snapshots %}
+          <tr>
+            <td class="product-name">{{ row.product }}</td>
+            <td>{{ row.channel }}</td>
+            <td>{{ row.on_hand }}</td>
+            <td>{{ row.in_transit }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

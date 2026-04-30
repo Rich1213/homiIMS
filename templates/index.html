@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}營運儀表板｜毛與家庫存管理系統{% endblock %}
+
+{% block content %}
+<section>
+  <h3 class="section-title">MVP 觀測卡</h3>
+  <div class="stats-grid">
+    {% for card in kpi_cards %}
+      <article class="stat-card">
+        <p class="stat-label">{{ card.label }}</p>
+        <p class="stat-value">{{ card.value }}</p>
+        <p class="stat-hint">{{ card.hint }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="two-column-layout">
+  <div>
+    <h3 class="section-title">目前規則</h3>
+    <div class="config-grid">
+      <div class="config-card">
+        <span class="config-label">預設庫存月份</span>
+        <span class="config-value">{{ default_months }} 個月</span>
+      </div>
+      {% for keyword, months in overrides.items %}
+        <div class="config-card override">
+          <span class="config-label">規則標籤</span>
+          <span class="config-value">{{ keyword }} → {{ months }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div>
+    <h3 class="section-title">今天做的骨架節奏</h3>
+    <ol class="timeline-list">
+      {% for step in timeline_steps %}
+        <li>{{ step }}</li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="result-header">
+    <h3 class="section-title">示意採購候選清單</h3>
+    <div class="result-meta">
+      <span>目前為假資料 UI 骨架</span>
+      <span>下一步會接真實 models / ETL</span>
+    </div>
+  </div>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>商品名稱</th>
+          <th>主要通路</th>
+          <th>近 3 月平均月銷量</th>
+          <th>庫存月份</th>
+          <th>建議備貨量</th>
+          <th>狀態</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in sample_predictions %}
+          <tr {% if row.stock_months != default_months %}class="highlight"{% endif %}>
+            <td>{{ forloop.counter }}</td>
+            <td class="product-name">{{ row.product }}</td>
+            <td>{{ row.channel }}</td>
+            <td>{{ row.avg_monthly_sales }}</td>
+            <td>
+              <span class="badge {% if row.stock_months != default_months %}badge-special{% endif %}">
+                {{ row.stock_months }} 個月
+              </span>
+            </td>
+            <td class="stock-value">{{ row.suggested_stock }}</td>
+            <td>{{ row.status }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

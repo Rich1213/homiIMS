@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}促銷行事曆｜毛與家庫存管理系統{% endblock %}
+
+{% block content %}
+<section>
+  <h3 class="section-title">促銷檔期骨架</h3>
+  <div class="panel-grid">
+    {% for item in campaigns %}
+      <article class="soft-panel">
+        <p class="stat-label">{{ item.name }}</p>
+        <p class="panel-main">{{ item.period }}</p>
+        <p class="stat-hint">需求影響預估：{{ item.impact }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

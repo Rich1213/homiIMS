@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>「毛與家」全通路營運升級戰略提案</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Application Structure Plan: Changed from Sidebar to Top Navigation based on user request. The main content area now uses a standard centered container. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    
+    <style>
+        /* * [需要您協助修改的色系區塊]
+         * 請將下方的色碼替換為官網實際的品牌色 
+         */
+        :root {
+            --brand-primary: #d97706; /* 預設暖橘色，請替換 */
+            --brand-bg: #fffbeb;
+            --text-main: #292524;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Microsoft JhengHei', sans-serif;
+            background-color: #fafaf9; 
+            color: var(--text-main);
+        }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        /* 頂部導覽列按鈕樣式 */
+        .nav-btn {
+            color: #57534e; /* stone-600 */
+            transition: all 0.2s ease-in-out;
+            white-space: nowrap;
+        }
+        .nav-btn:hover {
+            color: var(--text-main);
+            background-color: #f5f5f4; /* stone-100 */
+        }
+        .nav-btn.active {
+            color: var(--brand-primary);
+            background-color: var(--brand-bg);
+            font-weight: bold;
+            border-bottom: 2px solid var(--brand-primary);
+        }
+
+        .arch-layer:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .arch-layer.active {
+            border-left: 6px solid var(--brand-primary);
+            background-color: var(--brand-bg);
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen bg-stone-50">
+
+    <!-- 頂部導覽列 (Top Navigation) -->
+    <header class="w-full bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                
+                <!-- Logo 區塊 -->
+                <div class="flex-shrink-0 flex items-center">
+                    <img id="brand-logo" class="h-10 w-auto md:h-12" src="https://shoplineimg.com/66b4262e30c70200767b5284/66d6ace92a87930019c029ad/1200x.webp?source_format=png" alt="毛與家 Logo">
+                    <div class="flex flex-col ml-3 border-l-2 border-stone-200 pl-3 hidden sm:flex">
+                        <span class="text-[10px] text-stone-500 tracking-widest uppercase mt-1 font-bold">Business plan</span>
+                    </div>
+                </div>
+
+                <!-- 導覽按鈕區塊 (桌面版與平板) -->
+                <nav class="hidden md:flex space-x-1 lg:space-x-4">
+                    <button onclick="nav('overview')" id="btn-overview" class="nav-btn active px-3 py-2 rounded-md text-sm font-medium flex items-center">
+                        <span class="mr-2">🎯</span> 提案總覽
+                    </button>
+                    <button onclick="nav('painpoints')" id="btn-painpoints" class="nav-btn px-3 py-2 rounded-md text-sm font-medium flex items-center">
+                        <span class="mr-2">⚠️</span> 現況與痛點
+                    </button>
+                    <button onclick="nav('architecture')" id="btn-architecture" class="nav-btn px-3 py-2 rounded-md text-sm font-medium flex items-center">
+                        <span class="mr-2">🏗️</span> 戰略與架構
+                    </button>
+                    <button onclick="nav('timeline')" id="btn-timeline" class="nav-btn px-3 py-2 rounded-md text-sm font-medium flex items-center">
+                        <span class="mr-2">⏳</span> 導入里程碑
+                    </button>
+                    <button onclick="nav('budget')" id="btn-budget" class="nav-btn px-3 py-2 rounded-md text-sm font-medium flex items-center">
+                        <span class="mr-2">💰</span> 預算與效益
+                    </button>
+                </nav>
+            </div>
+        </div>
+        
+        <!-- 手機版水平滾動導覽列 -->
+        <div class="md:hidden overflow-x-auto flex space-x-2 px-4 py-2 bg-stone-50 border-t border-stone-200 hide-scrollbar">
+            <button onclick="nav('overview')" id="btn-overview-mob" class="nav-btn active px-3 py-2 rounded-md text-sm font-medium flex-shrink-0">🎯 提案總覽</button>
+            <button onclick="nav('painpoints')" id="btn-painpoints-mob" class="nav-btn px-3 py-2 rounded-md text-sm font-medium flex-shrink-0">⚠️ 現況與痛點</button>
+            <button onclick="nav('architecture')" id="btn-architecture-mob" class="nav-btn px-3 py-2 rounded-md text-sm font-medium flex-shrink-0">🏗️ 戰略架構</button>
+            <button onclick="nav('timeline')" id="btn-timeline-mob" class="nav-btn px-3 py-2 rounded-md text-sm font-medium flex-shrink-0">⏳ 里程碑</button>
+            <button onclick="nav('budget')" id="btn-budget-mob" class="nav-btn px-3 py-2 rounded-md text-sm font-medium flex-shrink-0">💰 預算效益</button>
+        </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 relative">
+        
+        <!-- Section 1: Overview -->
+        <section id="sec-overview" class="min-h-[70vh] flex flex-col justify-center">
+            <div class="max-w-4xl">
+                <div class="mb-4 inline-block bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-sm font-semibold tracking-wide">
+                    戰略提案報告
+                </div>
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-stone-800 mb-6 leading-tight">
+                    「毛與家」全通路營運升級戰略提案
+                </h2>
+                <h3 class="text-xl md:text-2xl text-stone-600 mb-8 border-l-4 border-amber-600 pl-4 font-light">
+                    啟動「流程標準化」與「AI 決策賦能」的雙軸轉型
+                </h3>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 md:p-8 mt-4 border border-stone-100 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-stone-50 rounded-bl-full -z-10"></div>
+                    <h4 class="text-xl font-bold text-stone-800 mb-4 flex items-center">
+                        <!-- 純 CSS 繪製的 Map Pin (仿造上傳的圖片) -->
+                        <div class="relative flex flex-col items-center justify-end w-10 h-10 mr-3 pb-1">
+                            <div class="absolute bottom-0 w-8 h-2.5 bg-[#63bea7] rounded-[50%]"></div>
+                            <div class="relative w-7 h-7 bg-[#df5652] rounded-[50%] rounded-bl-none transform -rotate-45 mb-1.5 flex items-center justify-center">
+                                <div class="w-3 h-3 bg-white rounded-full"></div>
+                            </div>
+                        </div>
+                        提案核心目標
+                    </h4>
+                    <p class="text-lg text-stone-600 leading-relaxed">
+                        本專案旨在根除現有跨平台營運造成的<strong>斷貨危機</strong>與<strong>帳務盤差風險</strong>。我們將捨棄傳統沉重且無彈性的 ERP 開發模式，改採輕量級雲端系統作為防守骨幹，並以自研的「AI 商業決策大腦」作為進攻引擎，最終驅動品牌實現指數型成長。
+                    </p>
+                    <div class="mt-8 flex flex-wrap gap-4">
+                        <button onclick="nav('painpoints')" class="px-6 py-3 bg-stone-800 text-white rounded-lg hover:bg-stone-700 transition shadow-md flex items-center">
+                            查看現況瓶頸 <span class="ml-2">➡️</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Pain Points -->
+        <section id="sec-painpoints" class="hidden">
+            <div class="mb-10 max-w-3xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-stone-800 mb-4">現狀剖析</h2>
+                <p class="text-lg md:text-xl text-stone-600">缺乏統一帳本導致帳物分離與營運脫節。前端通路高速擴張，後端管理工具卻停留在人工階段。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                <div class="bg-white rounded-xl p-6 lg:p-8 shadow-sm border border-stone-200 hover:shadow-lg transition duration-300 group">
+                    <div class="text-5xl mb-6 text-stone-300 group-hover:text-amber-500 transition transform group-hover:scale-110 origin-left">📊</div>
+                    <h3 class="text-xl font-bold text-stone-800 mb-3">跨通路庫存資訊斷層</h3>
+                    <div class="space-y-3 text-stone-600">
+                        <p><span class="font-semibold text-stone-800">現象：</span>Shopline、蝦皮、momo、PChome 訂單各自獨立，無中央庫存。</p>
+                        <p><span class="font-semibold text-stone-800">影響：</span>依賴人工 Google Sheet 彙整，常常會有 typo 問題，無法即時反應庫存水位，導致熱銷品項頻繁斷貨或超賣，流失營收機會。</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 lg:p-8 shadow-sm border border-stone-200 hover:shadow-lg transition duration-300 group">
+                    <div class="text-5xl mb-6 text-stone-300 group-hover:text-teal-600 transition transform group-hover:scale-110 origin-left">📦</div>
+                    <h3 class="text-xl font-bold text-stone-800 mb-3">寄賣入倉模式引發盤差</h3>
+                    <div class="space-y-3 text-stone-600">
+                        <p><span class="font-semibold text-stone-800">現象：</span>momo、PChome 與實體通路(魚中魚)屬「寄賣入倉」。進貨上架時貨權仍屬我方，直到訂單成立才認列銷貨。</p>
+                        <p><span class="font-semibold text-stone-800">影響：</span>缺乏系統控管，業務人工打單常將「調撥」誤植為「銷售」，導致月底實體貨物與帳面數字發生嚴重盤差，資產成謎。</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 lg:p-8 shadow-sm border border-stone-200 hover:shadow-lg transition duration-300 group">
+                    <div class="text-5xl mb-6 text-stone-300 group-hover:text-indigo-500 transition transform group-hover:scale-110 origin-left">🧠</div>
+                    <h3 class="text-xl font-bold text-stone-800 mb-3">採購決策缺乏科學標準</h3>
+                    <div class="space-y-3 text-stone-600">
+                        <p><span class="font-semibold text-stone-800">現象：</span>生產前置時間與安全庫存多依賴經驗法則預估（例如：猜測還能賣幾個月）。</p>
+                        <p><span class="font-semibold text-stone-800">影響：</span>缺乏系統化的日銷量與波動標準差計算，容易造成資金大量積壓於滯銷品，或爆款補貨不及。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-10 bg-red-50 border-l-4 border-red-500 p-6 rounded-r-lg flex flex-col md:flex-row items-start md:items-center">
+                <span class="text-3xl mr-4 mb-2 md:mb-0">🚨</span>
+                <div>
+                    <h4 class="text-lg font-bold text-red-800 mb-1">營運警訊：基礎設施的承載力，已無法支撐前端多通路業務的高速擴張。</h4>
+                    <p class="text-red-700">團隊每月耗費大量工時於人工對帳與除錯，導致核心資源無法專注投入於高價值的行銷策略與會員經營。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Architecture -->
+        <section id="sec-architecture" class="hidden">
+            <div class="mb-10 max-w-3xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-stone-800 mb-4">雙軸轉型戰略與系統架構</h2>
+                <p class="text-lg md:text-xl text-stone-600">捨棄傳統重型客製化開發，改採「雲端 SaaS 骨幹」與「AI 自研大腦」的敏捷雙軸架構。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-12">
+                <div class="bg-white p-5 lg:p-8 rounded-xl border-t-4 border-stone-800 shadow-md">
+                    <div class="flex items-center mb-4">
+                        <span class="text-3xl mr-3">🛡️</span>
+                        <h3 class="text-2xl font-bold text-stone-800">防守軸：營運核心層</h3>
+                    </div>
+                    <p class="text-stone-500 font-semibold mb-4 bg-stone-100 inline-block px-3 py-1 rounded">SaaS ERP / 輕量 WMS</p>
+                    <ul class="space-y-3 text-stone-600 mt-2">
+                        <li class="flex items-start"><span class="text-green-600 mr-2 mt-1">✓</span> 導入成熟雲端進銷存系統或輕量地端 ERP。</li>
+                        <li class="flex items-start"><span class="text-green-600 mr-2 mt-1">✓</span> 專注處理多倉管理（主倉 vs. 寄賣倉）。</li>
+                        <li class="flex items-start"><span class="text-green-600 mr-2 mt-1">✓</span> 處理基礎補貨採購預測與帳務防呆。</li>
+                        <li class="flex items-start bg-green-50 p-2 rounded text-stone-800"><span class="text-green-600 mr-2 font-bold">🎯</span> <strong>不重新發明輪子，確保資產數據絕對安全穩定。</strong></li>
+                    </ul>
+                </div>
+                <div class="bg-white p-5 lg:p-8 rounded-xl border-t-4 border-amber-500 shadow-md">
+                    <div class="flex items-center mb-4">
+                        <span class="text-3xl mr-3">⚔️</span>
+                        <h3 class="text-2xl font-bold text-stone-800">進攻軸：AI智能決策層</h3>
+                    </div>
+                    <p class="text-amber-700 font-semibold mb-4 bg-amber-50 inline-block px-3 py-1 rounded">AI 自研 Python/Flask 中台</p>
+                    <ul class="space-y-3 text-stone-600 mt-2">
+                        <li class="flex items-start"><span class="text-amber-600 mr-2 mt-1">✓</span> 內部開發專屬「AI 商業輔助引擎」。</li>
+                        <li class="flex items-start"><span class="text-amber-600 mr-2 mt-1">✓</span> 深度挖掘會員數據，執行精準分群。</li>
+                        <li class="flex items-start"><span class="text-amber-600 mr-2 mt-1">✓</span> 回購週期分析及高階商業策略輔助。</li>
+                        <li class="flex items-start bg-amber-50 p-2 rounded text-stone-800"><span class="text-amber-600 mr-2 font-bold">🎯</span> <strong>將系統價值從單純「防守」轉化為「業績增長」。</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between border-b border-stone-200 pb-3 mb-8">
+                <h3 class="text-2xl font-bold text-stone-800">全場景系統架構藍圖</h3>
+                <span class="hidden md:inline-block text-sm font-medium bg-stone-100 text-stone-500 px-3 py-1 rounded-full">👆 點擊左側架構層查看詳情</span>
+            </div>
+            
+            <div class="flex flex-col md:flex-row gap-8 items-stretch">
+                <!-- 左側：架構堆疊 -->
+                <div class="w-full md:w-5/12 flex flex-col gap-4 relative">
+                    <div class="hidden md:block absolute left-8 top-8 bottom-8 w-1 bg-stone-200 -z-10 rounded"></div>
+                    
+                    <div onclick="showArchDetail('l4')" class="arch-layer bg-white border border-amber-200 rounded-xl p-5 cursor-pointer transition flex items-center relative z-10 shadow-sm" id="layer-l4">
+                        <div class="w-14 h-14 bg-amber-500 text-white rounded-lg flex items-center justify-center font-bold text-xl mr-5 shadow flex-shrink-0">L4</div>
+                        <div>
+                            <h4 class="font-bold text-stone-800 text-lg">決策層 <span class="text-amber-600 text-sm ml-1">進攻中台</span></h4>
+                            <p class="text-sm text-stone-500 mt-1">AI 自研大腦</p>
+                        </div>
+                    </div>
+
+                    <div onclick="showArchDetail('l3')" class="arch-layer bg-white border border-stone-200 rounded-xl p-5 cursor-pointer transition flex items-center relative z-10 shadow-sm" id="layer-l3">
+                        <div class="w-14 h-14 bg-stone-500 text-white rounded-lg flex items-center justify-center font-bold text-xl mr-5 shadow flex-shrink-0">L3</div>
+                        <div>
+                            <h4 class="font-bold text-stone-800 text-lg">整合層</h4>
+                            <p class="text-sm text-stone-500 mt-1">作業規範與資料防呆</p>
+                        </div>
+                    </div>
+
+                    <div onclick="showArchDetail('l2')" class="arch-layer bg-stone-800 border border-stone-900 rounded-xl p-5 cursor-pointer transition flex items-center relative z-10 shadow-md" id="layer-l2">
+                        <div class="w-14 h-14 bg-stone-600 text-white rounded-lg flex items-center justify-center font-bold text-xl mr-5 shadow flex-shrink-0">L2</div>
+                        <div>
+                            <h4 class="font-bold text-white text-lg">核心層 <span class="text-stone-300 text-sm ml-1">防守後台</span></h4>
+                            <p class="text-sm text-stone-400 mt-1">雲端/地端 ERP</p>
+                        </div>
+                    </div>
+
+                    <div onclick="showArchDetail('l1')" class="arch-layer bg-white border border-teal-200 rounded-xl p-5 cursor-pointer transition flex items-center relative z-10 active shadow-sm" id="layer-l1">
+                        <div class="w-14 h-14 bg-teal-600 text-white rounded-lg flex items-center justify-center font-bold text-xl mr-5 shadow flex-shrink-0">L1</div>
+                        <div>
+                            <h4 class="font-bold text-stone-800 text-lg">通路層 <span class="text-teal-600 text-sm ml-1">銷售前台</span></h4>
+                            <p class="text-sm text-stone-500 mt-1">全通路客戶接觸點</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側：詳情面板 -->
+                <div class="w-full md:w-7/12 bg-white rounded-2xl shadow-lg border border-stone-200 p-8 min-h-[350px] flex flex-col justify-center" id="arch-detail-panel">
+                    <!-- Content injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Timeline -->
+        <section id="sec-timeline" class="hidden">
+            <div class="mb-12 max-w-3xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-stone-800 mb-4">導入時程與里程碑</h2>
+                <p class="text-lg md:text-xl text-stone-600">邊走邊整，三階段無痛轉型。從基礎資料清洗到高階 AI 賦能。</p>
+            </div>
+
+            <div class="relative border-l-4 border-stone-200 ml-4 md:ml-12 space-y-12 pb-8 max-w-4xl">
+                
+                <div class="relative">
+                    <div class="absolute -left-[30px] bg-stone-200 h-14 w-14 rounded-full flex items-center justify-center border-4 border-white shadow-md text-stone-600 text-xl font-bold z-10">1</div>
+                    <div class="pl-8 md:pl-10">
+                        <div class="inline-block bg-stone-800 text-white px-3 py-1 rounded text-sm font-bold mb-3 shadow-sm">第 1 個月</div>
+                        <h3 class="text-2xl font-bold text-stone-800 mb-4">Phase 1: 流程盤點與欄位定義</h3>
+                        <div class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-stone-200 hover:shadow-md transition">
+                            <div class="flex items-start mb-4">
+                                <span class="text-xl mr-3 mt-1 text-stone-400">🔨</span>
+                                <div>
+                                    <h4 class="font-bold text-stone-800 mb-1">執行行動：</h4>
+                                    <p class="text-stone-600 leading-relaxed">業務端盤點全通路 SKU 邏輯，確認 momo、PChome 等各平台匯出報表欄位，建立與未來 ERP 系統對接的欄位對應表 (Mapping Profile)。</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start border-t border-stone-100 pt-4">
+                                <span class="text-xl mr-3 mt-1 text-amber-500">🏆</span>
+                                <div>
+                                    <h4 class="font-bold text-amber-700 mb-1">具體產出：</h4>
+                                    <p class="text-stone-700 font-medium">完成各平台欄位確認及盤點流程，為第二階段 ERP 系統的無縫設定建立標準化前置作業。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="absolute -left-[30px] bg-amber-500 h-14 w-14 rounded-full flex items-center justify-center border-4 border-white shadow-md text-white text-xl font-bold z-10">2</div>
+                    <div class="pl-8 md:pl-10">
+                        <div class="inline-block bg-stone-800 text-white px-3 py-1 rounded text-sm font-bold mb-3 shadow-sm">第 2-3 個月</div>
+                        <h3 class="text-2xl font-bold text-stone-800 mb-4">Phase 2: 庫存與帳務準確 (一本帳)</h3>
+                        <div class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-stone-200 hover:shadow-md transition">
+                            <div class="flex items-start mb-4">
+                                <span class="text-xl mr-3 mt-1 text-stone-400">🔨</span>
+                                <div>
+                                    <h4 class="font-bold text-stone-800 mb-1">執行行動：</h4>
+                                    <p class="text-stone-600 leading-relaxed">正式導入 ERP，於系統內設定各平台專屬匯入欄位對應與 SKU 映射。建立「寄賣倉」機制（貨入對方倉維持自有貨權，訂單成立才轉銷貨）。</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start border-t border-stone-100 pt-4">
+                                <span class="text-xl mr-3 mt-1 text-amber-500">🏆</span>
+                                <div>
+                                    <h4 class="font-bold text-amber-700 mb-1">具體產出：</h4>
+                                    <p class="text-stone-700 font-medium">正式告別人工逐筆 Key 單與肉眼對照，由 ERP 接手常規採購預警，徹底解決盤差問題，確立唯一企業總帳本。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="absolute -left-[30px] bg-teal-600 h-14 w-14 rounded-full flex items-center justify-center border-4 border-white shadow-md text-white text-xl font-bold z-10">3</div>
+                    <div class="pl-8 md:pl-10">
+                        <div class="inline-block bg-stone-800 text-white px-3 py-1 rounded text-sm font-bold mb-3 shadow-sm">第 4-6 個月</div>
+                        <h3 class="text-2xl font-bold text-stone-800 mb-4">Phase 3: AI 商業大腦成型</h3>
+                        <div class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-stone-200 hover:shadow-md transition">
+                            <div class="flex items-start mb-4">
+                                <span class="text-xl mr-3 mt-1 text-stone-400">🔨</span>
+                                <div>
+                                    <h4 class="font-bold text-stone-800 mb-1">執行行動：</h4>
+                                    <p class="text-stone-600 leading-relaxed">將 ERP 內的乾淨交易數據結合前端行銷資料，導入 AI 進行深度會員分析與經營策略輔助。</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start border-t border-stone-100 pt-4">
+                                <span class="text-xl mr-3 mt-1 text-teal-600">🏆</span>
+                                <div>
+                                    <h4 class="font-bold text-teal-700 mb-1">具體產出：</h4>
+                                    <p class="text-stone-700 font-medium">實現精準客群分層、主動回購預測，並提供跨通路行銷預算配置建議，極大化顧客終身價值 (LTV)。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 5: Budget & ROI -->
+        <section id="sec-budget" class="hidden">
+            <div class="mb-10 max-w-3xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-stone-800 mb-4">預算評估與預期效益</h2>
+                <p class="text-lg md:text-xl text-stone-600">本階段提供兩種系統架構解決方案的費用評估，以及導入後預期達成的商業效益。</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+                
+                <!-- 成本圖表區塊 -->
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-md border border-stone-200 flex flex-col">
+                    <div class="flex items-center justify-between border-b border-stone-100 pb-4 mb-6">
+                        <h3 class="text-2xl font-bold text-stone-800">建置方案費用評估</h3>
+                        <span class="bg-stone-100 text-stone-600 px-3 py-1 rounded text-xs font-bold">首年預估</span>
+                    </div>
+                    
+                    <div class="chart-container flex-1 min-h-[250px]">
+                        <canvas id="costChart"></canvas>
+                    </div>
+
+                    <div class="mt-8 bg-stone-50 p-5 rounded-xl border border-stone-100">
+                        <h4 class="font-bold text-stone-800 text-sm mb-3">AI 中台與 ERP 方案費用拆解：</h4>
+                        <ul class="text-sm text-stone-600 space-y-3">
+                            <li class="flex justify-between items-center bg-white p-2 rounded border border-stone-200 shadow-sm">
+                                <span><span class="font-bold text-stone-800">共通項目：</span>AI 相關系統開發</span> 
+                                <span class="font-mono font-semibold">NT$ 3,000</span>
+                            </li>
+                            <li class="flex justify-between items-center border-t border-stone-200 pt-3">
+                                <span><span class="font-bold text-stone-800">方案 A (地端)：</span>ERP 買斷費用</span> 
+                                <span class="font-mono font-semibold text-stone-500">NT$ 200,000</span>
+                            </li>
+                            <li class="flex justify-between items-center mt-2">
+                                <span><span class="font-bold text-stone-800">方案 B (雲端)：</span>ERP 訂閱費 (每月 NT$ 1,800)</span> 
+                                <span class="font-mono font-semibold text-stone-500">年計 NT$ 21,600</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- ROI 區塊 (移除圓餅圖，改為純文字重點) -->
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-md border border-stone-200 flex flex-col">
+                    <div class="flex items-center justify-between border-b border-stone-100 pb-4 mb-6">
+                        <h3 class="text-2xl font-bold text-stone-800">預期達成之商業效益</h3>
+                        <span class="bg-amber-50 text-amber-700 px-3 py-1 rounded text-xs font-bold">Value</span>
+                    </div>
+
+                    <div class="flex-1 flex flex-col justify-center space-y-6 mt-2">
+                        <div class="flex items-start bg-emerald-50 p-5 rounded-xl border border-emerald-100">
+                            <span class="text-3xl mr-4">🛡️</span>
+                            <div>
+                                <h4 class="font-bold text-emerald-800 text-lg mb-2">避險價值</h4>
+                                <p class="text-emerald-700 leading-relaxed">減少因跨平台錯帳、打單失誤而產生的盤差與呆帳損失，確保實體資產與帳面精準對齊。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start bg-blue-50 p-5 rounded-xl border border-blue-100">
+                            <span class="text-3xl mr-4">📈</span>
+                            <div>
+                                <h4 class="font-bold text-blue-800 text-lg mb-2">營收保護</h4>
+                                <p class="text-blue-700 leading-relaxed">藉由系統自動化安全庫存預測，有效防堵熱銷品斷貨危機，穩住爆款商品的持續營收動能。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start bg-amber-50 p-5 rounded-xl border border-amber-200">
+                            <span class="text-3xl mr-4">🚀</span>
+                            <div>
+                                <h4 class="font-bold text-amber-800 text-lg mb-2">業績增長</h4>
+                                <p class="text-amber-700 leading-relaxed">AI 中台賦能精準行銷與會員經營，大幅提升回購率，並提供行銷預算最佳配置建議以提高 ROI。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // State Management
+        const state = {
+            currentSection: 'overview',
+            chartsRendered: false,
+            archDetails: {
+                l4: {
+                    level: "Level 4 - 決策層",
+                    color: "amber",
+                    title: "進攻中台 (AI 自研大腦)",
+                    desc: "將系統價值從防守轉化為進攻，透過 AI 挖掘隱藏商業價值，驅動行銷資源最佳化。",
+                    points: [
+                        "會員生命週期 (LTV) 預測與經營",
+                        "高價值客群精準分層行銷",
+                        "跨通路行銷預算配置最佳化",
+                        "高階商業戰略輔助決策"
+                    ]
+                },
+                l3: {
+                    level: "Level 3 - 整合層",
+                    color: "stone",
+                    title: "作業規範與資料流",
+                    desc: "做為各前端平台與 ERP 之間的標準化橋樑，確保進入核心庫的資料完美無瑕。",
+                    points: [
+                        "建立各平台匯出報表欄位規範",
+                        "確立 ERP 系統的欄位對應邏輯 (Field Mapping)",
+                        "資料防呆與人工 Key 單除錯機制"
+                    ]
+                },
+                l2: {
+                    level: "Level 2 - 核心層",
+                    color: "stone-800",
+                    title: "防守後台 (雲端/地端 ERP)",
+                    desc: "企業營運的骨幹，負責守護資產真相、執行採購預測與標準化財務流程。",
+                    points: [
+                        "企業庫存主檔單一真相 (Single Source of Truth)",
+                        "全通路 SKU 映射 (Mapping) 中心",
+                        "安全庫存預測與缺貨常規警報",
+                        "主倉與寄賣倉調撥（嚴格保留貨權）",
+                        "銷貨對帳與採購單發行"
+                    ]
+                },
+                l1: {
+                    level: "Level 1 - 通路層",
+                    color: "teal",
+                    title: "銷售前台",
+                    desc: "品牌直接面對消費者的戰場，產生所有原始的銷售行為與顧客軌跡數據。",
+                    points: [
+                        "自有電商：Shopline",
+                        "第三方平台：momo、PChome、蝦皮",
+                        "實體通路：魚中魚 (寄賣模式)"
+                    ]
+                }
+            }
+        };
+
+        // Navigation Logic (Handles both desktop and mobile buttons)
+        function nav(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('main > section').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+            // Show target section
+            document.getElementById('sec-' + sectionId).classList.remove('hidden');
+
+            // Update all nav buttons (desktop and mobile)
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Activate specific buttons
+            const desktopBtn = document.getElementById('btn-' + sectionId);
+            const mobileBtn = document.getElementById('btn-' + sectionId + '-mob');
+            if(desktopBtn) desktopBtn.classList.add('active');
+            if(mobileBtn) mobileBtn.classList.add('active');
+
+            state.currentSection = sectionId;
+
+            // Lazy load charts
+            if (sectionId === 'budget' && !state.chartsRendered) {
+                setTimeout(renderCharts, 100); // slight delay to ensure DOM is visible
+                state.chartsRendered = true;
+            }
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize default architecture panel
+        window.addEventListener('DOMContentLoaded', () => {
+            showArchDetail('l1');
+        });
+
+        // Architecture Interaction Logic
+        function showArchDetail(layerId) {
+            document.querySelectorAll('.arch-layer').forEach(el => {
+                el.classList.remove('active');
+            });
+            const clickedLayer = document.getElementById('layer-' + layerId);
+            if(clickedLayer) clickedLayer.classList.add('active');
+
+            const data = state.archDetails[layerId];
+            const panel = document.getElementById('arch-detail-panel');
+            
+            let badgeClass = data.color === 'stone-800' ? 'bg-stone-800 text-white' : `bg-${data.color}-100 text-${data.color}-800`;
+            
+            let html = `
+                <div class="inline-block px-3 py-1 ${badgeClass} rounded-full text-xs font-bold mb-5 uppercase tracking-wider shadow-sm">${data.level}</div>
+                <h4 class="text-3xl font-extrabold text-stone-800 mb-4">${data.title}</h4>
+                <p class="text-lg text-stone-600 leading-relaxed mb-6 bg-stone-50 p-4 rounded-lg border-l-4 border-${data.color}-400">${data.desc}</p>
+                <ul class="space-y-3">
+            `;
+            
+            data.points.forEach(pt => {
+                html += `
+                    <li class="flex items-start">
+                        <span class="text-${data.color === 'stone-800' ? 'stone-600' : data.color + '-600'} mr-3 mt-1 text-lg">✦</span>
+                        <span class="text-stone-700 font-medium">${pt}</span>
+                    </li>`;
+            });
+            
+            html += `</ul>`;
+            panel.innerHTML = html;
+        }
+
+        // Chart.js Rendering Logic
+        function renderCharts() {
+            // Setup Brand Color for charts based on CSS variable
+            const style = getComputedStyle(document.body);
+            const brandPrimary = style.getPropertyValue('--brand-primary').trim() || '#d97706';
+
+            // Cost Chart
+            const ctxCost = document.getElementById('costChart').getContext('2d');
+            new Chart(ctxCost, {
+                type: 'bar',
+                data: {
+                    labels: ['首年系統建置預估費用 (含 AI 開發)'],
+                    datasets: [
+                        {
+                            label: '方案 A：地端買斷 ERP',
+                            data: [203000], // 200,000 + 3,000
+                            backgroundColor: '#d6d3d1', // stone-300
+                            borderRadius: 8,
+                            barPercentage: 0.6
+                        },
+                        {
+                            label: '方案 B：雲端訂閱 ERP',
+                            data: [24600], // 1,800 * 12 + 3,000
+                            backgroundColor: brandPrimary, 
+                            borderRadius: 8,
+                            barPercentage: 0.6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { font: { family: "'Helvetica Neue', 'Microsoft JhengHei', sans-serif" } } },
+                        tooltip: {
+                            backgroundColor: 'rgba(41, 37, 36, 0.9)',
+                            titleFont: { size: 14, family: "'Helvetica Neue', 'Microsoft JhengHei', sans-serif" },
+                            bodyFont: { size: 14, family: "'Helvetica Neue', 'Microsoft JhengHei', sans-serif" },
+                            padding: 12,
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': NT$ ' + context.raw.toLocaleString();
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#f5f5f4', drawBorder: false },
+                            ticks: {
+                                font: { family: "'Helvetica Neue', 'Microsoft JhengHei', sans-serif" },
+                                callback: function(value) {
+                                    return 'NT$ ' + (value/1000) + 'k';
+                                }
+                            }
+                        },
+                        x: { 
+                            grid: { display: false, drawBorder: false },
+                            ticks: { font: { family: "'Helvetica Neue', 'Microsoft JhengHei', sans-serif" } }
+                        }
+                    }
+                }
+            });
+            // ROI chart explicitly removed as requested
+        }
+    </script>
+</body>
+</html>

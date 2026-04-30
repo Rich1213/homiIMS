@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}毛與家庫存管理系統{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script defer src="{% static 'js/app.js' %}"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-block">
+      <p class="eyebrow">HOMI 毛與家 IMS</p>
+      <h1>毛與家多通路庫存管理系統</h1>
+      <p class="subtitle">Django 骨架版：先把流程和畫面站穩，再接真資料與預測引擎。</p>
+    </div>
+    <nav class="site-nav">
+      <a href="{% url 'dashboard' %}">儀表板</a>
+      <a href="{% url 'sales_live' %}">即時銷售</a>
+      <a href="{% url 'products' %}">商品管理</a>
+      <a href="{% url 'upload' %}">資料上傳</a>
+      <a href="{% url 'inventory' %}">庫存現況</a>
+      <a href="{% url 'forecast' %}">需求預測</a>
+      <a href="{% url 'purchase' %}">採購建議</a>
+      <a href="{% url 'analytics' %}">銷售分析</a>
+      <a href="{% url 'settings' %}">系統設定</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    {% if messages %}
+      <div class="flash-container">
+        {% for message in messages %}
+          <div class="flash flash-{{ message.tags|default:'info' }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <section class="page-heading">
+      <div>
+        <p class="section-kicker">目前頁面</p>
+        <h2>{{ page_title|default:"毛與家庫存管理系統" }}</h2>
+      </div>
+      <div class="heading-note">
+        <span class="badge">Django UI Skeleton</span>
+      </div>
+    </section>
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <p>毛與家 HOMI Inventory Management System</p>
+  </footer>
+</body>
+</html>

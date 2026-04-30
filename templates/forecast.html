@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}需求預測｜毛與家庫存管理系統{% endblock %}
+
+{% block content %}
+<section>
+  <h3 class="section-title">六層預測引擎骨架</h3>
+  <div class="panel-grid">
+    {% for item in layers %}
+      <article class="soft-panel">
+        <p class="stat-label">{{ item.layer }}｜{{ item.name }}</p>
+        <p class="panel-main">{{ item.status }}</p>
+        <p class="stat-hint">{{ item.note }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}採購建議｜毛與家庫存管理系統{% endblock %}
+
+{% block content %}
+<section>
+  <h3 class="section-title">採購建議骨架</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>商品名稱</th>
+          <th>需求預估</th>
+          <th>前置時間</th>
+          <th>建議下單量</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in recommendations %}
+          <tr>
+            <td class="product-name">{{ row.product }}</td>
+            <td>{{ row.forecast }}</td>
+            <td>{{ row.lead_time }}</td>
+            <td class="stock-value">{{ row.suggested_order }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

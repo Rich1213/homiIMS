@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}商品管理｜毛與家庫存管理系統{% endblock %}
+
+{% block content %}
+<section>
+  <div class="section-head-inline">
+    <h3 class="section-title">商品主檔骨架</h3>
+    <a class="btn btn-primary" href="/admin/">未來先由 Django Admin 維護</a>
+  </div>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>SKU</th>
+          <th>商品名稱</th>
+          <th>ABC</th>
+          <th>標籤</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for product in products %}
+          <tr>
+            <td>{{ product.sku }}</td>
+            <td class="product-name">{{ product.name }}</td>
+            <td><span class="badge">{{ product.abc }}</span></td>
+            <td>
+              {% for tag in product.tags %}
+                <span class="tag-chip">{{ tag }}</span>
+              {% endfor %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

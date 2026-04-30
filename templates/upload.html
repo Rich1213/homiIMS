@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}資料上傳｜毛與家庫存管理系統{% endblock %}
+
+{% block content %}
+<section>
+  <h3 class="section-title">匯入入口骨架</h3>
+  <p class="hint">這一頁先確認操作動線，下一步再接真實檔案上傳、驗證與 ETL。</p>
+  <div class="panel-grid">
+    {% for platform in platforms %}
+      <article class="soft-panel">
+        <p class="stat-label">{{ platform.name }}</p>
+        <p class="panel-main">{{ platform.format }}</p>
+        <p class="stat-hint">之後會補欄位檢查、錯誤訊息與匯入紀錄。</p>
+      </article>
+    {% endfor %}
+  </div>
+  <div class="demo-actions">
+    <a class="btn btn-primary" href="?demo=1">示範成功訊息</a>
+    <span class="hint">先用 Django messages 確認整體互動感。</span>
+  </div>
+</section>
+{% endblock %}

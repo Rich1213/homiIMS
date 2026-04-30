@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}即時銷售｜毛與家庫存管理系統{% endblock %}
+
+{% block content %}
+<section>
+  <div class="section-head-inline">
+    <div>
+      <h3 class="section-title">本月銷售總覽</h3>
+      <p class="hint">{{ month_context.focus_month }}｜{{ month_context.update_policy }}</p>
+    </div>
+    <div class="sync-badge">
+      <span class="badge">最後更新 {{ month_context.last_sync }}</span>
+    </div>
+  </div>
+  <div class="stats-grid stats-grid-five">
+    {% for card in summary_cards %}
+      <article class="stat-card">
+        <p class="stat-label">{{ card.label }}</p>
+        <p class="stat-value">{{ card.value }}</p>
+        <p class="stat-hint">{{ card.hint }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="two-column-layout">
+  <div>
+    <h3 class="section-title">本月日銷售節奏</h3>
+    <div class="trend-card">
+      <div class="trend-caption-row">
+        <span class="trend-caption">近 30 天日營收趨勢</span>
+        <span class="trend-caption">單位：NT$ K</span>
+      </div>
+      <div class="line-chart-shell">
+        <div class="y-axis">
+          <span>{{ chart_max_sales }}</span>
+          <span>{{ chart_mid_sales }}</span>
+          <span>{{ chart_min_sales }}</span>
+        </div>
+        <div class="line-chart-area">
+          <div class="chart-gridlines">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <svg viewBox="0 0 860 240" class="trend-svg" preserveAspectRatio="none" aria-label="近30天日營收折線圖">
+            <polyline class="trend-line-shadow" points="{{ trend_svg_points }}" />
+            <polyline class="trend-line" points="{{ trend_svg_points }}" />
+          </svg>
+          <div class="x-axis-labels">
+            {% for marker in chart_markers %}
+              <span style="left: {{ marker.left }};">{{ marker.label }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <h3 class="section-title">通路表現</h3>
+    <div class="panel-grid">
+      {% for item in channel_cards %}
+        <article class="soft-panel">
+          <p class="stat-label">{{ item.name }}</p>
+          <p class="panel-main">{{ item.sales }}</p>
+          <p class="stat-hint">占比 {{ item.share }}｜{{ item.status }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head-inline">
+    <h3 class="section-title">AI 店長一日戰報</h3>
+    <span class="badge">摘要版</span>
+  </div>
+  <div class="manager-report">
+    {% for line in manager_report %}
+      <article class="manager-item">
+        <p>{{ line }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="two-column-layout">
+  <div>
+    <h3 class="section-title">熱銷商品排行</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>商品名稱</th>
+            <th>營收</th>
+            <th>銷量</th>
+            <th>趨勢</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in top_products %}
+            <tr>
+              <td class="product-name">{{ item.name }}</td>
+              <td>{{ item.revenue }}</td>
+              <td>{{ item.units }}</td>
+              <td>{{ item.trend }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div>
+    <h3 class="section-title">同步紀錄</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>來源</th>
+            <th>期間</th>
+            <th>結果</th>
+            <th>時間</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in sync_records %}
+            <tr>
+              <td>{{ item.source }}</td>
+              <td>{{ item.window }}</td>
+              <td>{{ item.result }}</td>
+              <td>{{ item.time }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

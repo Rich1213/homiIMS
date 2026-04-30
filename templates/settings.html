@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}系統設定｜毛與家庫存管理系統{% endblock %}
+
+{% block content %}
+<section>
+  <h3 class="section-title">環境設定骨架</h3>
+  <div class="config-grid">
+    <div class="config-card">
+      <span class="config-label">DJANGO_ENV</span>
+      <span class="config-value">{{ env }}</span>
+    </div>
+    <div class="config-card">
+      <span class="config-label">TIME_ZONE</span>
+      <span class="config-value">{{ timezone }}</span>
+    </div>
+    <div class="config-card">
+      <span class="config-label">LANGUAGE_CODE</span>
+      <span class="config-value">{{ language_code }}</span>
+    </div>
+    <div class="config-card">
+      <span class="config-label">SUPABASE_URL</span>
+      <span class="config-value">{{ supabase_url }}</span>
+    </div>
+    <div class="config-card">
+      <span class="config-label">RENDER HOSTNAME</span>
+      <span class="config-value">{{ render_hostname }}</span>
+    </div>
+  </div>
+</section>
+{% endblock %}

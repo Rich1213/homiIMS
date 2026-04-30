@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}銷售分析｜毛與家庫存管理系統{% endblock %}
+
+{% block content %}
+<section>
+  <h3 class="section-title">分析畫面骨架</h3>
+  <div class="panel-grid">
+    {% for item in highlights %}
+      <article class="soft-panel">
+        <p class="stat-label">{{ item.label }}</p>
+        <p class="panel-main">{{ item.value }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
